@@ -1,5 +1,5 @@
 diff --git a/tools/docker/Dockerfile b/tools/docker/Dockerfile
-index 760c65b..dd8b89c 100644
+index 760c65b..5269b3d 100644
 --- a/tools/docker/Dockerfile
 +++ b/tools/docker/Dockerfile
 @@ -1,5 +1,5 @@
@@ -9,7 +9,7 @@ index 760c65b..dd8b89c 100644
  
  ENTRYPOINT [ "certbot" ]
  EXPOSE 80 443
-@@ -15,6 +15,7 @@ COPY certbot src/certbot
+@@ -15,15 +15,19 @@ COPY certbot src/certbot
  # Install certbot runtime dependencies
  RUN apk add --no-cache --virtual .certbot-deps \
          libffi \
@@ -17,7 +17,11 @@ index 760c65b..dd8b89c 100644
          libssl3 \
          openssl \
          ca-certificates \
-@@ -24,6 +25,8 @@ RUN apk add --no-cache --virtual .certbot-deps \
+-        binutils
++        binutils \
++    && ln -s /usr/lib/libgcc_s.so.1 /usr/lib/libgcc_s-6fe226fd.so.1
+ 
+ # We set this environment variable and install git while building to try and
  # increase the stability of fetching the rust crates needed to build the
  # cryptography library
  ARG CARGO_NET_GIT_FETCH_WITH_CLI=true
