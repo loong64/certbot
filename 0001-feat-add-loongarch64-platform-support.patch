@@ -1,5 +1,5 @@
 diff --git a/tools/docker/Dockerfile b/tools/docker/Dockerfile
-index 67350a0..a9251e5 100644
+index 1c5a51c..4d2e9c1 100644
 --- a/tools/docker/Dockerfile
 +++ b/tools/docker/Dockerfile
 @@ -1,5 +1,5 @@
@@ -7,14 +7,14 @@ index 67350a0..a9251e5 100644
 -FROM python:3.14-alpine3.23 AS certbot
 +FROM ghcr.io/loong64/python:3.14-alpine3.23 AS certbot
  
- ENTRYPOINT [ "certbot" ]
- EXPOSE 80 443
-@@ -24,6 +24,8 @@ RUN apk add --no-cache --virtual .certbot-deps \
+ LABEL org.opencontainers.image.source="https://github.com/certbot/certbot"
+ 
+@@ -26,6 +26,8 @@ RUN apk add --no-cache --virtual .certbot-deps \
  # increase the stability of fetching the rust crates needed to build the
  # cryptography library
  ARG CARGO_NET_GIT_FETCH_WITH_CLI=true
-+ARG PIP_EXTRA_INDEX_URL=https://gitlab.com/api/v4/projects/65746188/packages/pypi/simple
-+ARG UV_EXTRA_INDEX_URL=https://gitlab.com/api/v4/projects/65746188/packages/pypi/simple
++ARG PIP_EXTRA_INDEX_URL=https://mirrors.loong64.com/pypi/simple
++ARG UV_EXTRA_INDEX_URL=https://mirrors.loong64.com/pypi/simple
  # Install certbot from sources
  #
  # For some reason, setting the CARGO_LOG and CARGO_TERM_VERBOSE environment
